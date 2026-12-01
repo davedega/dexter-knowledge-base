@@ -1,0 +1,52 @@
+[
+  {
+    "question": "Which two zodiac signs are associated with intoxication during the soul's descent?",
+    "expected_source": "afx0734.0001.001.umich.edu.pdf",
+    "expected_pages": [431]
+  },
+  {
+    "question": "Which three disciples were closest to Jesus during his most intimate moments?",
+    "expected_source": "afx0734.0001.001.umich.edu.pdf",
+    "expected_pages": [491]
+  },
+  {
+    "question": "What quality did the Egyptians possess because of their numbers when united?",
+    "expected_source": "afx0734.0001.001.umich.edu.pdf",
+    "expected_pages": [370]
+  },
+  {
+    "question": "Which subjects are listed in the contents of Volume II?",
+    "expected_source": "afx0734.0002.001.umich.edu.pdf",
+    "expected_pages": [7]
+  },
+  {
+    "question": "How was the oldest authoritative document of the school treated?",
+    "expected_source": "afx0734.0002.001.umich.edu.pdf",
+    "expected_pages": [62]
+  },
+  {
+    "question": "What does entering Nirvana mean in this passage?",
+    "expected_source": "afx0734.0002.001.umich.edu.pdf",
+    "expected_pages": [112]
+  },
+  {
+    "question": "What can ensouled statues reportedly do?",
+    "expected_source": "afx0734.0002.001.umich.edu.pdf",
+    "expected_pages": [365]
+  },
+  {
+    "question": "Through what does each existent thing receive special energies?",
+    "expected_source": "afx0734.0003.001.umich.edu.pdf",
+    "expected_pages": [54]
+  },
+  {
+    "question": "What is the title of the section about the twofold character of humanity?",
+    "expected_source": "afx0734.0003.001.umich.edu.pdf",
+    "expected_pages": [259]
+  },
+  {
+    "question": "What were Egyptian technical sacred books especially concerned with?",
+    "expected_source": "afx0734.0003.001.umich.edu.pdf",
+    "expected_pages": [301]
+  }
+]

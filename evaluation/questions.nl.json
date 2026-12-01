@@ -1,0 +1,27 @@
+[
+  {
+    "question": "Welke twee dierenriemtekens worden in verband gebracht met bedwelming tijdens de afdaling van de ziel?",
+    "expected_source": "afx0734.0001.001.umich.edu.pdf",
+    "expected_pages": [431]
+  },
+  {
+    "question": "Welke drie discipelen stonden het dichtst bij Jezus tijdens zijn meest intieme momenten?",
+    "expected_source": "afx0734.0001.001.umich.edu.pdf",
+    "expected_pages": [491]
+  },
+  {
+    "question": "Welke onderwerpen staan in de inhoudsopgave van deel II?",
+    "expected_source": "afx0734.0002.001.umich.edu.pdf",
+    "expected_pages": [7]
+  },
+  {
+    "question": "Wat betekent het binnengaan van Nirvana in deze passage?",
+    "expected_source": "afx0734.0002.001.umich.edu.pdf",
+    "expected_pages": [112]
+  },
+  {
+    "question": "Wat kunnen bezielde standbeelden naar verluidt doen?",
+    "expected_source": "afx0734.0002.001.umich.edu.pdf",
+    "expected_pages": [365]
+  }
+]

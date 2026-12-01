@@ -24,13 +24,36 @@ cache. Ingestion and search run offline.
 ## Use
 
 ```sh
+export KNOWLEDGE_CHROMA_PATH="$PWD/.chroma"
 uv run --frozen --no-dev knowledge ingest /absolute/path/to/pdfs
-uv run --frozen --no-dev knowledge search "What does the document say?"
+uv run --frozen --no-dev knowledge search "What does the document say?" --limit 5
 ```
 
+Search returns JSON with passage text, source, and page. For example:
+
+```json
+[
+  {
+    "chunk": {
+      "id": "<chunk hash>",
+      "text": "The observatory opened in 1842.",
+      "source": "book.pdf",
+      "page": 1,
+      "chunk_index": 0,
+      "document_sha256": "<PDF hash>"
+    },
+    "distance": 0.25
+  }
+]
+```
+
+Results are ordered by hybrid rank; `distance` is not a comparable confidence
+score across all results. PDFs are not included in this repository.
+
 `ingest` accepts a PDF or a non-recursive directory. PDFs need extractable text;
-OCR is not supported. Filenames must be unique within an index. Citations use
-one-based PDF page numbers.
+encrypted and image-only PDFs are not supported, and OCR is not performed.
+Filenames must be unique within an index. Citations use one-based PDF page numbers.
+BM25 scans the index on each search, so search may slow down as the index grows.
 
 ## Configuration
 
@@ -44,7 +67,8 @@ one-based PDF page numbers.
 | `KNOWLEDGE_BATCH_SIZE` | `1` |
 | `KNOWLEDGE_THREADS` | `2` |
 
-Export variables in the shell; `.env` files are not loaded automatically. Changing
+Export variables in the shell; `.env` files are not loaded automatically. The
+index contains extracted PDF text and vectors, so protect its directory. Changing
 token settings requires re-ingestion. Use one ingestion writer and pause searches
 while replacing PDFs.
 
@@ -69,9 +93,9 @@ With [Dega Dexter](https://github.com/davedega/dega-dexter) in a sibling
 `../dega-dexter` checkout, install the host's knowledge extra and run it:
 
 ```sh
+export KNOWLEDGE_CHROMA_PATH="$PWD/.chroma"
 cd ../dega-dexter
 make install-knowledge
-export KNOWLEDGE_CHROMA_PATH="/absolute/path/to/your/index"
 make run-knowledge
 ```
 
@@ -87,7 +111,8 @@ make lint
 ```
 
 These commands require the sibling Dexter checkout. The real-model integration
-test is opt-in. Evaluation requires the original PDFs, which are not included:
+test is opt-in. The evaluation questions are included, but their original PDFs
+are not; ingest those PDFs before running:
 
 ```sh
 uv run --frozen --extra dexter knowledge evaluate evaluation/questions.json
